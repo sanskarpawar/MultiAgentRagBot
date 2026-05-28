@@ -1,17 +1,50 @@
+# --- Secrets & environment (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# --- Assignment / local docs ---
+AI Assignment.docx
+*.docx
+*.doc
+
+# --- Python ---
 __pycache__/
 *.py[cod]
 *$py.class
-.env
-.venv/
-venv/
-chroma_data/
-data/todos.json
-data/chat_sessions.json
-.pytest_cache/
-.coverage
-htmlcov/
 *.egg-info/
 dist/
 build/
+.venv/
+venv/
+.Python
+
+# --- Runtime / generated data ---
+chroma_data/
+data/todos.json
+data/chat_sessions.json
+*.log
+
+# --- Test & tooling ---
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE / OS ---
 .idea/
 .vscode/
+.cursor/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Misc ---
+*.xlsx
+!data/sample_faq.xlsx

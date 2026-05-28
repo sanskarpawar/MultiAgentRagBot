@@ -27,6 +27,12 @@ Embeddings are created **only** via `POST /upload-faq` (not during chat).
 
 **Chat sessions** are stored server-side in `data/chat_sessions.json` (in-memory dict + file persist). Pass `session_id` on `/chat` to append messages and load history automatically.
 
+## Before you push (security)
+
+- **Never commit** `.env` — only [`.env.example`](.env.example) belongs in git (empty placeholders).
+- **`AI Assignment.docx`** and other local docs are in [`.gitignore`](.gitignore).
+- If `.env` or the assignment doc were committed earlier, remove them from git history before pushing (see below).
+
 ## Prerequisites
 
 - Python 3.10+
@@ -95,7 +101,7 @@ Example chat requests:
 
 REST `/todos` endpoints use the **same MCP tools** (not the repository directly).
 
-Default credentials (configure in `.env`): `demo` / `demo`
+Default credentials (configure in `.env` only, not in source code): `AUTH_USERNAME` / `AUTH_PASSWORD` (see `.env.example`)
 
 ## Example flow
 
