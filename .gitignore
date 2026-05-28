@@ -5,6 +5,8 @@ __pycache__/
 .venv/
 venv/
 chroma_data/
+data/todos.json
+data/chat_sessions.json
 .pytest_cache/
 .coverage
 htmlcov/

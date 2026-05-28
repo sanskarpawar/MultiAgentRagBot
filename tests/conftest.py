@@ -15,6 +15,7 @@ os.environ.setdefault("OPENWEATHER_API_KEY", "")
 from app.agents.sk_factory import reset_kernel_for_tests
 from app.config import get_settings
 from app.main import app
+from app.services.chat_session_store import ChatSessionStore
 from app.services.todo_repository import get_todo_repository
 
 
@@ -22,7 +23,9 @@ from app.services.todo_repository import get_todo_repository
 def reset_singletons(tmp_path, monkeypatch):
     chroma_dir = tmp_path / "chroma"
     monkeypatch.setenv("CHROMA_PERSIST_DIR", str(chroma_dir))
+    monkeypatch.setenv("CHAT_SESSIONS_PATH", str(tmp_path / "chat_sessions.json"))
     get_settings.cache_clear()
+    ChatSessionStore.reset_singleton()
     reset_kernel_for_tests()
     get_todo_repository().reset_for_tests()
     yield

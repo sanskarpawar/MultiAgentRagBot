@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent RAG Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <h1>Multi-Agent RAG Bot</h1>
+      <p class="subtitle">FAQ · Weather · Todos</p>
+      <label>Username</label>
+      <input id="username" type="text" value="demo" autocomplete="username" />
+      <label>Password</label>
+      <input id="password" type="password" value="demo" autocomplete="current-password" />
+      <button id="login-btn" type="button">Sign in</button>
+      <p id="login-error" class="error hidden"></p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Chats</h2>
+        <button id="new-session-btn" type="button" title="New chat">+</button>
+      </div>
+      <ul id="session-list" class="session-list"></ul>
+      <button id="logout-btn" type="button" class="logout-btn">Sign out</button>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <h2 id="session-title">Select or start a chat</h2>
+        <span id="session-meta" class="meta"></span>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea
+          id="message-input"
+          rows="2"
+          placeholder="Ask about FAQ, weather, or todos…"
+          disabled
+        ></textarea>
+        <button id="send-btn" type="submit" disabled>Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

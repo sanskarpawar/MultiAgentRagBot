@@ -41,6 +41,10 @@ class ChromaService:
         )
         return len(ids)
 
+    def is_faq_collection_empty(self) -> bool:
+        collection = self._get_or_create_collection()
+        return collection.count() == 0
+
     def query_faq(self, query_text: str, top_k: int | None = None) -> list[dict]:
         collection = self._get_or_create_collection()
         if collection.count() == 0:

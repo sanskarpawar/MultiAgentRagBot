@@ -6,19 +6,32 @@ from semantic_kernel.connectors.ai.open_ai import (
 from semantic_kernel.contents import ChatHistory, ChatMessageContent
 from semantic_kernel.contents.utils.author_role import AuthorRole
 
-from app.config import Settings
+from app.config.llm_config import LLMModelType
+from app.config.settings import Settings
+from app.services.llm.chat_openai_service import ChatOpenAIService
 
 _kernel: Kernel | None = None
+_chat_service: ChatOpenAIService | None = None
+
+
+def get_chat_service(settings: Settings) -> ChatOpenAIService:
+    global _chat_service
+    if _chat_service is None:
+        service = ChatOpenAIService(settings)
+        service.initialize_service(LLMModelType.MINI)
+        _chat_service = service
+    return _chat_service
 
 
 def get_kernel(settings: Settings) -> Kernel:
     global _kernel
     if _kernel is None:
+        chat = get_chat_service(settings)
         kernel = Kernel()
         kernel.add_service(
             OpenAIChatCompletion(
-                ai_model_id=settings.openai_model,
-                api_key=settings.openai_api_key,
+                ai_model_id=chat.get_model_name(),
+                async_client=chat.get_async_client(),
             )
         )
         _kernel = kernel
@@ -26,8 +39,9 @@ def get_kernel(settings: Settings) -> Kernel:
 
 
 def reset_kernel_for_tests() -> None:
-    global _kernel
+    global _kernel, _chat_service
     _kernel = None
+    _chat_service = None
 
 
 async def complete_chat(
