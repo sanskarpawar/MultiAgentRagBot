@@ -1,0 +1,112 @@
+[
+  {
+    "type": "faq",
+    "question": "How do I point my domain to a new IP address?",
+    "ground_truth": "To point your domain to a new IP address, update the A record in your DNS zone file. Replace the existing IP value with the new IP address and save. DNS propagation can take up to 48 hours depending on the TTL setting of the record."
+  },
+  {
+    "type": "faq",
+    "question": "What is a CNAME record and when should I use it?",
+    "ground_truth": "A CNAME (Canonical Name) record maps one domain name to another domain name rather than to an IP address. Use a CNAME when you want a subdomain like www.example.com to point to your root domain or to a third-party service such as a CDN or email provider. You cannot use a CNAME on a root/apex domain."
+  },
+  {
+    "type": "faq",
+    "question": "How long does DNS propagation take?",
+    "ground_truth": "DNS propagation typically takes between a few minutes and 48 hours worldwide. The speed depends on the TTL (Time To Live) value set on the DNS record. Lower TTL values result in faster propagation. Most changes are visible within 1 to 4 hours."
+  },
+  {
+    "type": "faq",
+    "question": "What is the difference between shared hosting and VPS hosting?",
+    "ground_truth": "Shared hosting places multiple websites on a single server where resources like CPU and RAM are shared among all accounts. VPS (Virtual Private Server) hosting allocates dedicated resources to each virtual server, giving more control, better performance, and isolation from other users. VPS is suitable for higher-traffic or resource-intensive sites."
+  },
+  {
+    "type": "faq",
+    "question": "How do I set up an MX record for my email?",
+    "ground_truth": "To configure email for your domain, add an MX (Mail Exchange) record in your DNS zone. Set the hostname to your domain (e.g., example.com), the mail server to your provider's mail server address (e.g., mail.example.com), and assign a priority value. Lower priority numbers are tried first. Multiple MX records can be added for redundancy."
+  },
+  {
+    "type": "faq",
+    "question": "What is a TTL and how does it affect DNS?",
+    "ground_truth": "TTL (Time To Live) is a value in DNS records that tells resolvers how long to cache the record before re-querying the authoritative server. A lower TTL means changes propagate faster but increases DNS query load. A higher TTL reduces queries but slows propagation after a change. TTL is measured in seconds."
+  },
+  {
+    "type": "faq",
+    "question": "How do I add an SSL certificate to my hosted website?",
+    "ground_truth": "To add an SSL certificate, you can use a free certificate from Let's Encrypt via your hosting control panel, or purchase and install a certificate manually. In most control panels, navigate to the SSL/TLS section, select your domain, and either enable auto-SSL or upload your certificate, private key, and CA bundle files."
+  },
+  {
+    "type": "faq",
+    "question": "What should I do if my website is down?",
+    "ground_truth": "If your website is down, first check whether DNS is resolving correctly using a tool like nslookup or an online DNS checker. Verify your hosting server status for outages. Check your server error logs for application or configuration errors. If the server is unreachable, contact your hosting provider's support team with your domain name and account details."
+  },
+  {
+    "type": "faq",
+    "question": "How do I transfer my domain to a different registrar?",
+    "ground_truth": "To transfer a domain, unlock it at your current registrar and disable transfer protection. Obtain the EPP/authorization code from your current registrar. Initiate the transfer at the new registrar by entering your domain name and the EPP code. Confirm the transfer via the email sent to the domain's admin contact. Transfers typically complete within 5 to 7 days."
+  },
+  {
+    "type": "faq",
+    "question": "What is the purpose of a reverse DNS record (PTR record)?",
+    "ground_truth": "A PTR (Pointer) record maps an IP address back to a hostname, the reverse of what an A record does. Reverse DNS is primarily used by mail servers to verify that an IP address is associated with the sending domain, helping reduce spam classification. PTR records are managed by the owner of the IP address block, usually your hosting or ISP provider."
+  },
+  {
+    "type": "faq",
+    "question": "How do I configure a subdomain to point to a different server?",
+    "ground_truth": "To point a subdomain to a different server, add a new A record in your DNS zone with the subdomain name (e.g., staging) and set its value to the IP address of the target server. If the target is another domain name instead of an IP, use a CNAME record. Changes are subject to TTL-based propagation time."
+  },
+  {
+    "type": "faq",
+    "question": "What is nameserver (NS) delegation and how does it work?",
+    "ground_truth": "NS (Name Server) records delegate the DNS authority for a domain to a specific set of name servers. When a resolver queries your domain, it follows the NS records to find which servers hold the authoritative DNS records. To change DNS management, update the NS records at your domain registrar to point to the new DNS provider's name servers."
+  },
+  {
+    "type": "faq",
+    "question": "What is bandwidth and how does it affect my hosting plan?",
+    "ground_truth": "Bandwidth refers to the total amount of data transferred between your website and its visitors over a given period, usually measured per month. If your site exceeds the allocated bandwidth, your hosting provider may throttle your site, charge overage fees, or temporarily suspend the account. Choosing a plan with adequate bandwidth is important for high-traffic websites."
+  },
+  {
+    "type": "weather",
+    "question": "What is the weather like in London?",
+    "ground_truth": "The current weather in London is around 20 degrees Celsius with clear sky conditions and moderate humidity."
+  },
+  {
+    "type": "weather",
+    "question": "Tell me the current weather.",
+    "ground_truth": "The current weather shows a temperature of around 20 degrees Celsius with clear sky conditions."
+  },
+  {
+    "type": "weather",
+    "question": "What is the temperature in Paris right now?",
+    "ground_truth": "The current weather in Paris is approximately 20 degrees Celsius with clear sky conditions."
+  },
+  {
+    "type": "todo",
+    "question": "Add a task to review the deployment checklist.",
+    "ground_truth": "A new task titled 'Review the deployment checklist' has been successfully created in your todo list."
+  },
+  {
+    "type": "todo",
+    "question": "Create a reminder to renew the SSL certificate next month.",
+    "ground_truth": "A new task titled 'Renew the SSL certificate next month' has been successfully added to your todo list."
+  },
+  {
+    "type": "todo",
+    "question": "Show me all my current tasks.",
+    "ground_truth": "Here are your current tasks. The list may be empty if no tasks have been created yet, or it will show the task titles, IDs, and completion status."
+  },
+  {
+    "type": "general",
+    "question": "Hello, what can you help me with?",
+    "ground_truth": "The assistant can help with FAQ questions about Hosting, DNS, and Networking, checking the current weather for a city, and managing todo tasks such as creating, listing, updating, and deleting tasks."
+  },
+  {
+    "type": "general",
+    "question": "Thank you, that was very helpful!",
+    "ground_truth": "The assistant responds warmly to the thank you, acknowledging the user's gratitude and offering further assistance."
+  },
+  {
+    "type": "general",
+    "question": "Can you help me book a flight to New York?",
+    "ground_truth": "The assistant politely explains it cannot help with booking flights and redirects the user to its supported topics: hosting and DNS FAQs, weather information, and todo task management."
+  }
+]

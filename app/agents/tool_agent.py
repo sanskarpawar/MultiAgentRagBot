@@ -132,6 +132,20 @@ class ToolAgent:
         title = _extract_task_title(rephrased_query)
         return {"tool": MCP_CREATE_TASK, "arguments": {"title": title or "New task"}}
 
+    def _extract_city(self, text: str) -> str | None:
+        match = re.search(
+            r"(?:weather in|weather for|in)\s+([A-Za-z\s]+)", text, re.IGNORECASE
+        )
+        if match:
+            return match.group(1).strip()
+        return None
+
+    def _extract_task_id(self, text: str) -> int | None:
+        match = re.search(r"\b(\d+)\b", text)
+        if match:
+            return int(match.group(1))
+        return None
+
 
 def _extract_task_title(rephrased_query: str) -> str:
     lowered = rephrased_query.lower().strip()
@@ -164,17 +178,3 @@ def _extract_task_title(rephrased_query: str) -> str:
     if len(title) > 120:
         title = title[:117] + "..."
     return title or "New task"
-
-    def _extract_city(self, text: str) -> str | None:
-        match = re.search(
-            r"(?:weather in|weather for|in)\s+([A-Za-z\s]+)", text, re.IGNORECASE
-        )
-        if match:
-            return match.group(1).strip()
-        return None
-
-    def _extract_task_id(self, text: str) -> int | None:
-        match = re.search(r"\b(\d+)\b", text)
-        if match:
-            return int(match.group(1))
-        return None

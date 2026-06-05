@@ -58,6 +58,33 @@ class RAGAgent:
             if hit.get("distance") is None or hit["distance"] <= threshold
         ] or hits
 
+    async def answer_with_context(self, rephrased_query: str) -> tuple[str, list[str]]:
+        """Return (answer, raw_context_strings) for RAGAS evaluation."""
+        hits = self._chroma.query_faq(
+            rephrased_query,
+            top_k=self._settings.rag_top_k,
+        )
+
+        if not hits:
+            answer = await self._answer_no_retrieval(rephrased_query)
+            return answer, []
+
+        candidates = self._select_candidates(hits)
+        contexts = [hit["document"] for hit in candidates]
+        context = self._format_snippets(candidates)
+
+        user_prompt = (
+            f"Retrieved FAQ passages:\n{context}\n\n"
+            f"User question:\n{rephrased_query}"
+        )
+        answer = await complete_chat(
+            self._settings,
+            system_prompt=RAG_SYSTEM_PROMPT,
+            user_prompt=user_prompt,
+            temperature=0.2,
+        )
+        return answer, contexts
+
     async def answer_empty_index(self, rephrased_query: str) -> str:
         return await complete_chat(
             self._settings,
